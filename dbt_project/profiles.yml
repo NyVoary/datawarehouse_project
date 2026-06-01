@@ -1,0 +1,13 @@
+salon_dw:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: localhost
+      port: 5432
+      dbname: datawarehouse
+      user: postgres
+      password: "{{ env_var('DB_PASSWORD') }}"
+      schema: public
+      threads: 4
+
