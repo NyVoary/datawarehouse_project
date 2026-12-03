@@ -1,5 +1,5 @@
-# TODO — Dashboard Power BI
-> Harena & Fifa — à faire en parallèle
+# TODO - Dashboard Power BI
+> Harena & Fifa - à faire en parallèle
 
 ---
 
@@ -7,7 +7,7 @@
 
 - [ ] Ouvrir **Power BI Desktop**
 - [ ] `Obtenir des données` → `Base de données PostgreSQL`
-- [ ] Serveur : `localhost` — Port : `5432` — Base : `datawarehouse`
+- [ ] Serveur : `localhost` - Port : `5432` - Base : `datawarehouse`
 - [ ] Importer **uniquement** ces tables :
   - `dwh.dim_clients`
   - `dwh.dim_produits`
@@ -22,9 +22,9 @@
 
 ---
 
-## HARENA — Pages 1, 2, 3
+## HARENA - Pages 1, 2, 3
 
-### Page 1 — Vue générale (KPIs)
+### Page 1 - Vue générale (KPIs)
 
 - [ ] Carte : **Chiffre d'affaires total**
   - Mesure : `SUM(fact_ventes[prix_total])`
@@ -38,7 +38,7 @@
 
 ---
 
-### Page 2 — Profil des clients
+### Page 2 - Profil des clients
 
 - [ ] Graphe en **anneau** : répartition par sexe (M / F)
 - [ ] **Histogramme** : nombre de clients par tranche d'âge (18-25 / 26-35 / 36-45 / 46+)
@@ -49,10 +49,10 @@
 
 ---
 
-### Page 3 — Ventes & comportement d'achat
+### Page 3 - Ventes & comportement d'achat
 
 - [ ] **Courbe** : évolution mensuelle du chiffre d'affaires
-  - Axe X : `dim_date[nom_mois]` — Axe Y : `SUM(fact_ventes[prix_total])`
+  - Axe X : `dim_date[nom_mois]` - Axe Y : `SUM(fact_ventes[prix_total])`
 - [ ] **Barres verticales** : top 10 produits les plus vendus
   - Lier `fact_ventes` → `dim_produits[nom_produit]`
 - [ ] **Anneau** : répartition canal d'achat (Boutique vs En ligne)
@@ -62,14 +62,14 @@
 
 ---
 
-## FIFA — Pages 4, 5, 6
+## FIFA - Pages 4, 5, 6
 
-### Page 4 — Météo & saisonnalité
+### Page 4 - Météo & saisonnalité
 
-> C'est la page la plus originale du projet — bien la soigner.
+> C'est la page la plus originale du projet - bien la soigner.
 
 - [ ] **Courbe double axe** : ventes vs humidité dans le temps
-  - Axe X : date — Axe Y gauche : `SUM prix_total` — Axe Y droit : `AVG humidite_pct`
+  - Axe X : date - Axe Y gauche : `SUM prix_total` - Axe Y droit : `AVG humidite_pct`
   - Lier `fact_ventes` → `dim_date` → `dim_meteo` sur `date_complete` et `ville`
 - [ ] **Barres groupées** : chiffre d'affaires par saison
   - Utiliser `dim_date[saison_mada]` (Été pluies / Hiver sec / Transition)
@@ -79,7 +79,7 @@
 
 ---
 
-### Page 5 — Comparaison boutiques
+### Page 5 - Comparaison boutiques
 
 - [ ] **Barres groupées** : CA CapilHair vs SalonKera par mois
 - [ ] **Barres groupées** : types de cheveux dominants par boutique
@@ -95,7 +95,7 @@
 
 ---
 
-### Page 6 — Pipeline Airflow
+### Page 6 - Pipeline Airflow
 
 > Prouve que l'automatisation fonctionne. Important pour le prof.
 
@@ -114,18 +114,18 @@
 
 | Page | Qui | Thème |
 |---|---|---|
-| Page 1 — KPIs | **Harena** | Vue d'ensemble |
-| Page 2 — Profil clients | **Harena** | Qui sont nos clients ? |
-| Page 3 — Ventes | **Harena** | Comment ils achètent ? |
-| Page 4 — Météo | **Fifa** | Impact météo sur les achats |
-| Page 5 — Boutiques | **Fifa** | CapilHair vs SalonKera |
-| Page 6 — Pipeline | **Fifa** | Monitoring Airflow |
+| Page 1 - KPIs | **Harena** | Vue d'ensemble |
+| Page 2 - Profil clients | **Harena** | Qui sont nos clients ? |
+| Page 3 - Ventes | **Harena** | Comment ils achètent ? |
+| Page 4 - Météo | **Fifa** | Impact météo sur les achats |
+| Page 5 - Boutiques | **Fifa** | CapilHair vs SalonKera |
+| Page 6 - Pipeline | **Fifa** | Monitoring Airflow |
 
 ---
 
 ## Règles importantes
 
-- **Ne pas importer** les tables `staging.*` — elles contiennent les données brutes non nettoyées
+- **Ne pas importer** les tables `staging.*` - elles contiennent les données brutes non nettoyées
 - **Toujours filtrer** par `source_boutique` quand on compare les deux boutiques
 - Pour la page 4, lier la météo via `dim_date[date_complete]` = `dim_meteo[date_complete]` + `dim_boutiques[ville]` = `dim_meteo[ville]`
 - Sauvegarder le fichier `.pbix` dans le dossier `powerbi/` du projet Git

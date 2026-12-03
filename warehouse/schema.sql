@@ -1,5 +1,5 @@
 -- =============================================================
--- DATA WAREHOUSE — Analyse du Comportement Client
+-- DATA WAREHOUSE - Analyse du Comportement Client
 -- Projet : CapilHair + SalonKera
 -- Modèle : Étoile (Star Schema)
 -- =============================================================
@@ -13,7 +13,7 @@ CREATE SCHEMA IF NOT EXISTS dwh;       -- data warehouse (dimensions + faits)
 
 
 -- =============================================================
--- STAGING — tables brutes créées dynamiquement par les ETL
+-- STAGING - tables brutes créées dynamiquement par les ETL
 -- (etl_capilhair.py, etl_salonkera.py, etl_meteo.py)
 -- Nommage : staging.raw_<boutique>_<table>
 -- Ex : staging.raw_capilhair_clients, staging.raw_meteo
@@ -208,7 +208,7 @@ CREATE TABLE IF NOT EXISTS dwh.fact_actions_crm (
 
 
 -- =============================================================
--- MONITORING PIPELINE — historique des runs Airflow
+-- MONITORING PIPELINE - historique des runs Airflow
 -- Chaque exécution du DAG écrit une ligne ici.
 -- Power BI affiche cette table pour prouver l'automatisation.
 -- =============================================================

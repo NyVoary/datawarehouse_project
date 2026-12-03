@@ -1,5 +1,5 @@
 """
-DAG — Pipeline complet CapilHair + SalonKera + Météo
+DAG - Pipeline complet CapilHair + SalonKera + Météo
 
 Graphe d'exécution :
   etl_capilhair ──┐
@@ -86,7 +86,7 @@ def monitoring(**context):
     total = cap + ker + met
 
     rapport = (
-        f"RAPPORT MONITORING — {datetime.now().strftime('%Y-%m-%d %H:%M')}\n"
+        f"RAPPORT MONITORING - {datetime.now().strftime('%Y-%m-%d %H:%M')}\n"
         f"{'─'*44}\n"
         f"  ETL CapilHair  : {cap:>6} lignes   [OK]\n"
         f"  ETL SalonKera  : {ker:>6} lignes   [OK]\n"
@@ -101,7 +101,7 @@ def monitoring(**context):
     ti.xcom_push(key="rapport", value=rapport)
 
     if total == 0:
-        raise ValueError("Aucune ligne chargée — vérifier les sources ETL.")
+        raise ValueError("Aucune ligne chargée - vérifier les sources ETL.")
 
 
 # ── Email ────────────────────────────────────────────────────
@@ -110,7 +110,7 @@ def build_email(**context):
     ti = context["ti"]
     rapport = ti.xcom_pull(key="rapport", task_ids="monitoring") or ""
     body = f"""
-    <h2>Pipeline CapilHair / SalonKera — Rapport d'exécution</h2>
+    <h2>Pipeline CapilHair / SalonKera - Rapport d'exécution</h2>
     <p><b>Date :</b> {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}</p>
     <pre style="background:#f4f4f4;padding:12px;border-radius:4px">{rapport}</pre>
     <p>Les données sont disponibles dans le Data Warehouse et prêtes pour Power BI.</p>
@@ -122,7 +122,7 @@ def build_email(**context):
 
 with DAG(
     dag_id="pipeline_salon_dw",
-    description="ETL → DBT → Monitoring → Email — CapilHair + SalonKera",
+    description="ETL → DBT → Monitoring → Email - CapilHair + SalonKera",
     default_args=default_args,
     start_date=datetime(2024, 1, 1),
     schedule_interval="0 6 * * *",   # tous les jours à 6h
@@ -148,7 +148,7 @@ with DAG(
     t_send_email = EmailOperator(
         task_id="send_email",
         to=RAPPORT_EMAIL,
-        subject="[salon_dw] Rapport pipeline — {{ ds }}",
+        subject="[salon_dw] Rapport pipeline - {{ ds }}",
         html_content="{{ ti.xcom_pull(key='email_body', task_ids='build_email') }}",
     )
 

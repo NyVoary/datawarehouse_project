@@ -1,5 +1,5 @@
 """
-ETL SalonKera — Boutique Toamasina
+ETL SalonKera - Boutique Toamasina
 Gère les incohérences du système SalonKera :
   - Séparateur CSV : point-virgule (;)
   - Dates au format DD/MM/YYYY
@@ -176,18 +176,18 @@ def load_table(conn, table_name: str, source: str = "salonkera"):
         execute_values(cur, f"INSERT INTO {dest_table} VALUES %s", rows)
 
     conn.commit()
-    print(f"[OK] {dest_table} — {len(df)} lignes chargées")
+    print(f"[OK] {dest_table} - {len(df)} lignes chargées")
     return len(df)
 
 
 def run():
-    print(f"[ETL SalonKera] Démarrage — {datetime.now()}")
+    print(f"[ETL SalonKera] Démarrage - {datetime.now()}")
     conn = get_connection()
     total = 0
     for table in TABLES:
         total += load_table(conn, table, source="salonkera")
     conn.close()
-    print(f"[ETL SalonKera] Terminé — {total} lignes au total")
+    print(f"[ETL SalonKera] Terminé - {total} lignes au total")
     return total
 
 

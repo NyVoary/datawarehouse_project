@@ -1,4 +1,4 @@
-# Guide complet — Projet Data Warehouse Salon Capillaire
+# Guide complet - Projet Data Warehouse Salon Capillaire
 
 > Ce guide explique **tout le projet de A à Z** : ce que chaque outil fait, pourquoi,
 > et comment faire tourner le pipeline sur une nouvelle machine.
@@ -26,14 +26,14 @@ le comportement des clients.
                        │ ETL Python (etl/run_etl.py)
                        ▼
 ┌─────────────────────────────────────────────────────────────────┐
-│  STAGING (PostgreSQL — schéma "staging")                        │
+│  STAGING (PostgreSQL - schéma "staging")                        │
 │  Tables brutes : raw_capilhair_*, raw_salonkera_*, raw_meteo    │
-│  Tout est en TEXT — pas encore nettoyé                          │
+│  Tout est en TEXT - pas encore nettoyé                          │
 └──────────────────────┬──────────────────────────────────────────┘
                        │ DBT (dbt_project/)
                        ▼
 ┌─────────────────────────────────────────────────────────────────┐
-│  DATA WAREHOUSE (PostgreSQL — schéma "dwh")                     │
+│  DATA WAREHOUSE (PostgreSQL - schéma "dwh")                     │
 │  Dimensions : dim_clients, dim_produits, dim_employes,          │
 │               dim_boutiques, dim_date, dim_meteo                │
 │  Faits      : fact_ventes, fact_rendez_vous, fact_actions_crm   │
@@ -41,13 +41,13 @@ le comportement des clients.
                        │ Airflow (airflow/dag_pipeline.py)
                        ▼
 ┌─────────────────────────────────────────────────────────────────┐
-│  AUTOMATISATION — le tout tourne seul chaque jour à 6h          │
+│  AUTOMATISATION - le tout tourne seul chaque jour à 6h          │
 │  + monitoring des nœuds + rapport envoyé par email              │
 └──────────────────────┬──────────────────────────────────────────┘
                        │
                        ▼
 ┌─────────────────────────────────────────────────────────────────┐
-│  POWER BI — dashboard interactif connecté aux tables dwh.*      │
+│  POWER BI - dashboard interactif connecté aux tables dwh.*      │
 └─────────────────────────────────────────────────────────────────┘
 ```
 
@@ -67,14 +67,14 @@ le comportement des clients.
 
 ## Mise en place sur une nouvelle machine
 
-### 1 — Cloner le projet
+### 1 - Cloner le projet
 
 ```bash
 git clone https://github.com/<votre-repo>/Final_Project_DatawareHouse.git
 cd Final_Project_DatawareHouse
 ```
 
-### 2 — Créer le fichier .env
+### 2 - Créer le fichier .env
 
 Copier le fichier exemple et remplir les valeurs :
 
@@ -92,10 +92,10 @@ DB_NAME=datawarehouse
 DB_USER=postgres
 DB_PASSWORD=ton_mot_de_passe_postgres
 
-# API Météo (optionnel — laisser vide pour utiliser les CSV de secours)
+# API Météo (optionnel - laisser vide pour utiliser les CSV de secours)
 OPENWEATHER_API_KEY=
 
-# Gmail — pour recevoir le rapport Airflow
+# Gmail - pour recevoir le rapport Airflow
 GMAIL_USER=ton.email@gmail.com
 GMAIL_APP_PASSWORD=xxxx xxxx xxxx xxxx
 RAPPORT_EMAIL=ton.email@gmail.com
@@ -105,14 +105,14 @@ RAPPORT_EMAIL=ton.email@gmail.com
 > 1. Va sur myaccount.google.com → Sécurité → Validation en 2 étapes (activer)
 > 2. Cherche "Mots de passe des applications" → créer → copier les 16 caractères
 
-### 3 — Installer les dépendances Python
+### 3 - Installer les dépendances Python
 
 ```bash
 pip install -r requirements.txt
 pip install "dbt-core==1.8.7" "dbt-postgres==1.8.2"
 ```
 
-### 4 — Créer la base PostgreSQL
+### 4 - Créer la base PostgreSQL
 
 ```bash
 psql -U postgres -c "CREATE DATABASE datawarehouse;"
@@ -131,7 +131,7 @@ psql -U postgres -d datawarehouse -c "\dn"
 
 Utile pour tester chaque étape séparément.
 
-### Étape 1 — ETL : charger les données brutes
+### Étape 1 - ETL : charger les données brutes
 
 ```bash
 cd etl
@@ -146,13 +146,13 @@ Ce que ça fait :
 
 Résultat attendu :
 ```
-[OK] staging.raw_capilhair_clients — 18 lignes chargées
-[OK] staging.raw_salonkera_clients — 17 lignes chargées
+[OK] staging.raw_capilhair_clients - 18 lignes chargées
+[OK] staging.raw_salonkera_clients - 17 lignes chargées
 ...
 Pipeline ETL terminé avec succès.
 ```
 
-### Étape 2 — DBT : transformer les données
+### Étape 2 - DBT : transformer les données
 
 ```bash
 cd dbt_project
@@ -255,8 +255,8 @@ docker compose down -v
 Final_Project_DatawareHouse/
 │
 ├── data/
-│   ├── capilhair/        # 12 fichiers CSV — boutique Antananarivo
-│   ├── salonkera/        # 12 fichiers CSV — boutique Toamasina
+│   ├── capilhair/        # 12 fichiers CSV - boutique Antananarivo
+│   ├── salonkera/        # 12 fichiers CSV - boutique Toamasina
 │   └── meteo/            # CSV de secours météo
 │
 ├── etl/
@@ -292,18 +292,18 @@ Final_Project_DatawareHouse/
 
 ---
 
-## Ce que fait chaque outil — résumé simple
+## Ce que fait chaque outil - résumé simple
 
 ### ETL (Python)
-"Extract Transform Load" — il **extrait** les données des CSV et de l'API,
+"Extract Transform Load" - il **extrait** les données des CSV et de l'API,
 fait un minimum de nettoyage (ajouter la colonne `source_boutique`, la date de chargement),
 et les **charge** dans PostgreSQL dans le schéma `staging`.
-Les données sont stockées brutes en TEXT — c'est le rôle de DBT de les nettoyer vraiment.
+Les données sont stockées brutes en TEXT - c'est le rôle de DBT de les nettoyer vraiment.
 
 ### DBT (Data Build Tool)
 DBT prend les données brutes du `staging` et crée des tables propres et typées dans `dwh`.
 Il fait aussi les jointures (ex : lier une vente à son client et à son produit).
-DBT écrit des fichiers SQL (dans `models/`) — pas de Python.
+DBT écrit des fichiers SQL (dans `models/`) - pas de Python.
 Il peut aussi tester la qualité des données automatiquement (`dbt test`).
 
 ### Airflow
@@ -323,7 +323,7 @@ et crée des graphiques interactifs. C'est la partie faite par l'autre duo.
 ### "could not connect to server" dans l'ETL
 → PostgreSQL n'est pas démarré. Ouvrir pgAdmin ou lancer `pg_ctl start`.
 
-### "dbt-core 2.0.0-alpha" — adapter not supported
+### "dbt-core 2.0.0-alpha" - adapter not supported
 → Mauvaise version de dbt installée. Forcer : `pip install "dbt-core==1.8.7" "dbt-postgres==1.8.2"`
 
 ### Login Airflow invalide
@@ -342,7 +342,7 @@ docker compose --env-file ../.env up
 
 ### dbt_run échoue dans Airflow avec "localhost refused"
 → Le `profiles.yml` utilisait `localhost` à la place de `host.docker.internal`.
-La version corrigée utilise `env_var('DB_HOST')` — vérifier que le `.env` est bien lu.
+La version corrigée utilise `env_var('DB_HOST')` - vérifier que le `.env` est bien lu.
 
 ---
 

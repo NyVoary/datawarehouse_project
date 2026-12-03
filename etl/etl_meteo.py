@@ -18,7 +18,7 @@ DATA_DIR = os.path.join(os.path.dirname(__file__), "../data/meteo")
 
 def fetch_meteo_live(ville: dict) -> dict | None:
     if not API_KEY:
-        print("[WARN] Pas de clé API — utilisation des données CSV de secours")
+        print("[WARN] Pas de clé API - utilisation des données CSV de secours")
         return None
 
     params = {
@@ -34,7 +34,7 @@ def fetch_meteo_live(ville: dict) -> dict | None:
         print(f"[WARN] API météo inaccessible pour {ville['nom']} ({e.__class__.__name__}) → fallback CSV")
         return None
     if resp.status_code != 200:
-        print(f"[WARN] API météo — HTTP {resp.status_code} pour {ville['nom']} → fallback CSV")
+        print(f"[WARN] API météo - HTTP {resp.status_code} pour {ville['nom']} → fallback CSV")
         return None
     data = resp.json()
 
@@ -81,11 +81,11 @@ def load_to_db(conn, df: pd.DataFrame):
         execute_values(cur, "INSERT INTO staging.raw_meteo VALUES %s", rows)
 
     conn.commit()
-    print(f"[OK] staging.raw_meteo — {len(df)} lignes chargées")
+    print(f"[OK] staging.raw_meteo - {len(df)} lignes chargées")
 
 
 def run():
-    print(f"[ETL Météo] Démarrage — {datetime.now()}")
+    print(f"[ETL Météo] Démarrage - {datetime.now()}")
     all_records = []
 
     for ville in VILLES:
@@ -96,7 +96,7 @@ def run():
             df_fallback = load_csv_fallback(ville["nom"])
             if not df_fallback.empty:
                 all_records.extend(df_fallback.to_dict("records"))
-                print(f"[FALLBACK] {ville['nom']} — {len(df_fallback)} lignes CSV")
+                print(f"[FALLBACK] {ville['nom']} - {len(df_fallback)} lignes CSV")
 
     if not all_records:
         print("[ERROR] Aucune donnée météo disponible")
@@ -106,7 +106,7 @@ def run():
     conn = get_connection()
     load_to_db(conn, df)
     conn.close()
-    print(f"[ETL Météo] Terminé — {len(df)} lignes")
+    print(f"[ETL Météo] Terminé - {len(df)} lignes")
     return len(df)
 
 

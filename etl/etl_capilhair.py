@@ -43,18 +43,18 @@ def load_table(conn, table_name: str, source: str = "capilhair"):
         execute_values(cur, f"INSERT INTO {dest_table} VALUES %s", rows)
 
     conn.commit()
-    print(f"[OK] {dest_table} — {len(df)} lignes chargées")
+    print(f"[OK] {dest_table} - {len(df)} lignes chargées")
     return len(df)
 
 
 def run():
-    print(f"[ETL CapilHair] Démarrage — {datetime.now()}")
+    print(f"[ETL CapilHair] Démarrage - {datetime.now()}")
     conn = get_connection()
     total = 0
     for table in TABLES:
         total += load_table(conn, table, source="capilhair")
     conn.close()
-    print(f"[ETL CapilHair] Terminé — {total} lignes au total")
+    print(f"[ETL CapilHair] Terminé - {total} lignes au total")
     return total
 
 

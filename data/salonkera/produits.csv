@@ -1,5 +1,5 @@
 id_produit,nom_produit,categorie,marque,prix_unitaire,type_cheveux_cible,description,stock_initial
-SK-P001,Shampoing huile de coco tropicale,Shampoing,TropiCare,9000,Frisés / crépus,Formulé pour climat humide — hydratation longue durée,115
+SK-P001,Shampoing huile de coco tropicale,Shampoing,TropiCare,9000,Frisés / crépus,Formulé pour climat humide - hydratation longue durée,115
 SK-P002,Après-shampoing fleur de tiaré,Après-shampoing,TropiCare,9800,Tous types,Parfum naturel et démêlage facilité,98
 SK-P003,Shampoing anti-humidité frizz control,Shampoing,FrizZero,10500,Ondulés / Bouclés,Lisse les cheveux en conditions tropicales,87
 SK-P004,Masque revitalisant vanille Madagascar,Masque,VanilNat,14000,Secs / Abîmés,Soin signature à la vanille locale,58
@@ -15,4 +15,4 @@ SK-P013,Shampoing nourrissant karité,Shampoing,AfricaHair,9500,Frisés / crépu
 SK-P014,Spray protecteur solaire cheveux,Spray,SunProtect,11000,Tous types,Protège contre les UV et la chaleur tropicale,73
 SK-P015,Gel twist définissant,Gel,AfricaHair,8000,Frisés / crépus,Définit et maintient les boucles naturelles,96
 SK-P016,Sérum croissance cuir chevelu,Sérum,NaturKera,16000,Chute des cheveux,Stimule la microcirculation et la pousse,55
-SK-P017,Pack rituel hebdomadaire,Pack,TropiCare,28000,Tous types,"Shampoing + masque + huile — offre bundle",42
+SK-P017,Pack rituel hebdomadaire,Pack,TropiCare,28000,Tous types,"Shampoing + masque + huile - offre bundle",42

@@ -25,7 +25,7 @@ def run_all():
     ]
 
     print("=" * 60)
-    print(f"  PIPELINE ETL — Démarrage : {start.strftime('%Y-%m-%d %H:%M:%S')}")
+    print(f"  PIPELINE ETL - Démarrage : {start.strftime('%Y-%m-%d %H:%M:%S')}")
     print("=" * 60)
 
     for name, fn in steps:

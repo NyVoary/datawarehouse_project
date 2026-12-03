@@ -1,4 +1,4 @@
-# Projet Final — Analyse du Comportement Client (Data Warehouse)
+# Projet Final - Analyse du Comportement Client (Data Warehouse)
 
 > Projet académique de type **mini-mémoire**
 
@@ -67,7 +67,7 @@ La note finale dépend de la qualité de ce projet.
 
 Le projet exploite **3 sources indépendantes** :
 
-### Boutique 1 — CapilHair (Antananarivo)
+### Boutique 1 - CapilHair (Antananarivo)
 Système d'analyse comportementale des clients et d'actions CRM adaptées aux types de cheveux et aux comportements d'achat.
 
 | Fichier CSV | Contenu |
@@ -85,8 +85,8 @@ Système d'analyse comportementale des clients et d'actions CRM adaptées aux ty
 | `remboursements.csv` | Demandes de retour/remboursement |
 | `abonnements.csv` | Formules d'abonnement mensuel |
 
-### Boutique 2 — SalonKera (Toamasina)
-Deuxième boutique indépendante, en zone côtière tropicale — profils clients et gamme produits adaptés au climat humide.
+### Boutique 2 - SalonKera (Toamasina)
+Deuxième boutique indépendante, en zone côtière tropicale - profils clients et gamme produits adaptés au climat humide.
 
 | Fichier CSV | Contenu |
 |-------------|---------|
@@ -103,15 +103,15 @@ Deuxième boutique indépendante, en zone côtière tropicale — profils client
 | `remboursements.csv` | Retours et remboursements |
 | `abonnements.csv` | Abonnements mensuels |
 
-### Source 3 — API Météo (OpenWeatherMap)
-Données météo hebdomadaires pour les deux villes — corrélation entre conditions climatiques (humidité, pluie, saison sèche) et comportement d'achat des clients.
+### Source 3 - API Météo (OpenWeatherMap)
+Données météo hebdomadaires pour les deux villes - corrélation entre conditions climatiques (humidité, pluie, saison sèche) et comportement d'achat des clients.
 
 | Fichier | Contenu |
 |---------|---------|
 | `meteo_antananarivo.csv` | Température, humidité, précipitations, saison |
 | `meteo_toamasina.csv` | Mêmes indicateurs pour le climat côtier |
 
-> Script ETL : `etl/etl_meteo.py` — appelle l'API en temps réel, bascule sur le CSV de secours si la clé API n'est pas configurée.
+> Script ETL : `etl/etl_meteo.py` - appelle l'API en temps réel, bascule sur le CSV de secours si la clé API n'est pas configurée.
 
 ---
 
@@ -119,7 +119,7 @@ Données météo hebdomadaires pour les deux villes — corrélation entre condi
 
 | Outil | Rôle |
 |-------|------|
-| **Python / pandas** | ETL — extraction et chargement des données |
+| **Python / pandas** | ETL - extraction et chargement des données |
 | **PostgreSQL** | Data Warehouse |
 | **DBT** | Transformation et modélisation des données issues de l'ETL |
 | **Airflow** | Automatisation, orchestration du workflow complet |
@@ -140,7 +140,7 @@ Le DAG Airflow enchaîne les étapes suivantes :
       ↓
 [Transformation DBT]
       ↓
-[Monitoring — vérification des nœuds]
+[Monitoring - vérification des nœuds]
       ↓
 [Envoi rapport par email]
 ```
@@ -183,7 +183,7 @@ Les données après ETL + DBT sont **chargées dans Power BI** pour produire :
 datawarehouse_project/
 │
 ├── data/
-│   ├── capilhair/               # Boutique 1 — Antananarivo (12 CSV)
+│   ├── capilhair/               # Boutique 1 - Antananarivo (12 CSV)
 │   │   ├── clients.csv
 │   │   ├── produits.csv
 │   │   ├── ventes.csv
@@ -197,7 +197,7 @@ datawarehouse_project/
 │   │   ├── remboursements.csv
 │   │   └── abonnements.csv
 │   │
-│   ├── salonkera/               # Boutique 2 — Toamasina (12 CSV)
+│   ├── salonkera/               # Boutique 2 - Toamasina (12 CSV)
 │   │   ├── clients.csv
 │   │   ├── produits.csv
 │   │   ├── ventes.csv
